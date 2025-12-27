@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 350px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .percentage-display {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .percentage-number {
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    
+    .percentage-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .stat-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    .course-name {
+      font-size: 14px;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 12px;
+      background: white;
+      color: #667eea;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+    }
+    
+    .button:active {
+      transform: translateY(0);
+    }
+    
+    .status {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    .error {
+      background: rgba(244, 67, 54, 0.2);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📊 Attendance</h1>
+    <p>UIT LMS Tracker</p>
+  </div>
+  
+  <div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p style="margin-top: 10px;">Loading data...</p>
+  </div>
+  
+  <div id="error" class="error" style="display: none;"></div>
+  
+  <div id="content" style="display: none;">
+    <div class="card">
+      <div class="course-name" id="courseName">Loading...</div>
+      
+      <div class="percentage-display">
+        <div class="percentage-number" id="percentage">--</div>
+        <div class="percentage-label">Attendance Rate</div>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="present">--</div>
+          <div class="stat-label">Present</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="absent">--</div>
+          <div class="stat-label">Absent</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="total">--</div>
+          <div class="stat-label">Total Classes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="late">--</div>
+          <div class="stat-label">Late</div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="button" id="refreshBtn">🔄 Refresh Data</button>
+    <div class="status" id="status">Last updated: Never</div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
